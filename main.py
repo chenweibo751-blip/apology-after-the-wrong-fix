@@ -33,6 +33,8 @@ def main() -> int:
         )
     if "\n" in line or "\r" in line:
         raise SystemExit("apology must be a single line")
+    if any(ord(ch) < 0x20 and ch not in ("\t",) for ch in line):
+        raise SystemExit("apology must not contain control characters")
     if line != line.strip() or not line.strip():
         raise SystemExit("apology must not be blank or padded with whitespace")
 
